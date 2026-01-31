@@ -1,0 +1,19 @@
+function y = forwardMFBCNN(net, I)
+
+dlI = dlarray(single(I),'SSCB');
+
+% Extract features
+F1 = forward(net, dlI, 'Outputs','A_relu2');
+F2 = forward(net, dlI, 'Outputs','B_relu2');
+
+F1 = extractdata(F1);
+F2 = extractdata(F2);
+
+% Bilinear pooling
+B = bilinearPooling(F1, F2);
+
+% Fully connected regression
+dlB = dlarray(B,'CB');
+y = forward(net, dlB, 'Outputs','output');
+
+end

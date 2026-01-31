@@ -1,0 +1,26 @@
+function net = mfBilinearCNN()
+
+input = imageInputLayer([NaN NaN 3], ...
+    'Normalization','none','Name','input');
+
+branchA = featureBranch('A',32);
+branchB = featureBranch('B',32);
+
+fcLayers = [
+    fullyConnectedLayer(256,'Name','fc1')
+    reluLayer('Name','relu_fc')
+    fullyConnectedLayer(1,'Name','output') % transmission / haze density
+];
+
+lgraph = layerGraph(input);
+lgraph = addLayers(lgraph, branchA);
+lgraph = addLayers(lgraph, branchB);
+lgraph = addLayers(lgraph, fcLayers);
+
+% Connections
+lgraph = connectLayers(lgraph,'input','A_conv1');
+lgraph = connectLayers(lgraph,'input','B_conv1');
+
+net = dlnetwork(lgraph);
+
+end

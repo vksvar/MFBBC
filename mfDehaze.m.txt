@@ -1,0 +1,9 @@
+function J = mfDehaze(I, t)
+
+t = max(t,0.1);
+A = max(I,[],[1 2]);
+
+J = (I - A) ./ t + A;
+J = max(min(J,1),0);
+
+end
